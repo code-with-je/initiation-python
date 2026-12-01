@@ -1,4 +1,4 @@
-import outils
+import magasin.outils as outils
 
 
 
