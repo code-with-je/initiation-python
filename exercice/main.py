@@ -7,11 +7,10 @@
 
 # --- Les calculs ---
 
-
 # --- Le programme principal ---
 
 
-import outils
+import magasin.outils as outils
 produits = {"Stylo": 1.5, "Cahier": 3.2, "Gomme": 0.8}
 
 for nom in produits:
