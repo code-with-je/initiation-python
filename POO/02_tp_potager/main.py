@@ -24,15 +24,49 @@ class Plante:
     def recevoir_eau(self, quantite):
         if self.eau > 0:
             self.eau += quantite
+
+class Jardinier:
+    def __init__(self, nom):
+        self.nom  = nom
+        self.arrosoir = 6
+        pass
+
+    def arroser(self, Plante):
+        if self.arrosoir >= 3:
+            self.arrosoir-=3
+            Plante.recevoir_eau(3)
+        else:
+            print("Pas assez d'eau dans l'arrosoir")
+
+    def remplir(self):
+        self.arrosoir=6
+
+    def afficher(self):
+        print(f"{self.nom}: arrosoir={self.arrosoir}")
         
-        
-tomate = Plante("Tomate", 2)
-tomate.afficher()  # eau 5 - taille 0 cm
-tomate.passer_journee()
-tomate.afficher()  # eau 3 - taille 1 cm
-tomate.passer_journee()
-tomate.afficher()
-tomate.recevoir_eau(3)
-tomate.afficher()
-tomate.passer_journee()
-tomate.afficher()  # fanée...
+
+jardinier = Jardinier("Lea")
+potager = [Plante("Tomate", 2), Plante("Salade", 1)]
+
+for i in range (1, 8):
+    print(f"Jour {i}=============")
+    print("Quel est votre choix ?")
+    for j, plante in enumerate(potager):
+        print(f"{j}: arroser {plante.nom}")
+    print(f"{j+1}: remplir arrosoir")
+    choix = int(input(">>>>>>"))
+
+    if choix == len(potager):
+        jardinier.remplir()
+        print("Le jardinier remplit son arrosoir...")
+    elif choix < len(potager):
+        jardinier.arroser(potager[choix])
+        print(f"Le jardinier arrose {potager[choix].nom}...")
+    else:
+        print("Input error")
+        break
+    
+    jardinier.afficher()
+    for j, plante in enumerate(potager):
+        plante.passer_journee()
+        plante.afficher()
