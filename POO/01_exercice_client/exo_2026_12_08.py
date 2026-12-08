@@ -7,7 +7,7 @@ class Client:
 
     def acheter(self, montant):
         if montant > 0:
-            self.points += montant 
+            self.points += int(montant) 
 
     def afficher(self):
         print(f"{self.nom} : {self.points} points")
