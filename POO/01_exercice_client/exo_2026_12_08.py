@@ -10,7 +10,7 @@ class Client:
             self.points += montant 
 
     def afficher(self):
-        print(f"{self.nom} : {self.points}")
+        print(f"{self.nom} : {self.points} points")
 
 
 user1 = Client("Sarah", "sarah@gmail.com", 0)
