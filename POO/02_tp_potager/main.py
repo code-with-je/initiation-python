@@ -41,4 +41,5 @@ for jour in range(1,8):
 print(f"---Score final---")
 
 for plante in potager:
-        plante.afficher()
+        if(plante.est_vivante() == True):
+            plante.afficher()
