@@ -2,21 +2,23 @@
 
 class Client :
     
-    def __init__(self, nom, email, points):
+    def __init__(self, nom, email):
         self.nom = nom
         self.email = email 
-        self.points = points 
+        self.points = 0 
 
     def acheter (self, montant):
-        self.points +=1
+        self.points = montant
 
     def afficher (self):
         print(self.nom, self.points)
 
 
-Sarah = Client ("Sarah", "sarah@gmail.com", 1)
-Yassine = Client("Yassine", "yassine@gmail.com", 12)
+Sarah = Client ("Sarah", "sarah@gmail.com")
+Yassine = Client("Yassine", "yassine@gmail.com")
 
+
+Yassine.acheter(22)
 
 Sarah.afficher()
 Yassine.afficher()
