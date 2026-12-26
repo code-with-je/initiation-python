@@ -1,3 +1,6 @@
+# Random module necessaire pour classe pluie
+import random
+
 class Plante:
     def __init__(self, nom, soif):
         self.nom = nom
@@ -6,7 +9,10 @@ class Plante:
         self.taille = 0
 
     def afficher(self):
-        print(f"{self.nom}: eau={self.eau} / taille={self.taille}")
+        if self.eau>0:
+            print(f"{self.nom}: eau={self.eau} / taille={self.taille}")
+        else:
+            print(f"{self.nom}: eau={self.eau} / taille={self.taille} / Est morte")
 
     def est_vivante(self):
         if self.eau>0:
@@ -20,6 +26,7 @@ class Plante:
             self.taille +=1
         else:
             self.eau = 0
+            print(f"Malheureusement la {self.nom} vient de mourir")
 
     def recevoir_eau(self, quantite):
         if self.eau > 0:
@@ -43,13 +50,19 @@ class Jardinier:
 
     def afficher(self):
         print(f"{self.nom}: arrosoir={self.arrosoir}")
-        
 
+
+
+#============ Start Main appli ==============
+# 1) initialize global variables        
 jardinier = Jardinier("Lea")
-potager = [Plante("Tomate", 2), Plante("Salade", 1)]
+potager = [Plante("Tomate", 2), Plante("Salade", 1), Plante("Courgette",3)]
 
+# 2) main loop
 for i in range (1, 8):
     print(f"Jour {i}=============")
+    meteo_du_jour = random.choices(["pluie", "nuage", "soleil"])
+    print(f"La meteo du jour est : {meteo_du_jour}")
     print("Quel est votre choix ?")
     for j, plante in enumerate(potager):
         print(f"{j}: arroser {plante.nom}")
@@ -68,5 +81,8 @@ for i in range (1, 8):
     
     jardinier.afficher()
     for j, plante in enumerate(potager):
+        if meteo_du_jour == "pluie":
+            plante.eau += 2
+
         plante.passer_journee()
         plante.afficher()
